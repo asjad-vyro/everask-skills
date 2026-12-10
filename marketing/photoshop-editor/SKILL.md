@@ -1,15 +1,32 @@
 ---
 name: Photoshop Editing
 description: >
-  Retouches, cuts out, resizes and edits images in Photoshop for the user, working inside their own Photoshop on the
-  web through the Chatly browser extension. Use it for "edit this in Photoshop", "remove the background in Photoshop",
-  "retouch this photo", "resize my PSD for Instagram".
+  Runs in the user's own Photoshop tab with browser_task (Chatly extension). Retouches, cuts out, resizes and edits
+  images in Photoshop for the user, working inside their own Photoshop on the web through the Chatly browser
+  extension. Use it for "edit this in Photoshop", "remove the background in Photoshop", "retouch this photo", "resize
+  my PSD for Instagram".
 ---
 
 # Photoshop Editing
 
 A good result is an edit that is really in the user's Photoshop file, checked after it saved. Retained state matters:
 a user who asked for editable layers must keep them, never a flattened copy described as a layered file.
+
+## Always run this in the browser
+
+This skill works only by operating the user's own Photoshop tab with the `browser_task` tool. Once it is loaded:
+
+- If `browser_task` is in your tools, your next tool call is `browser_task`, with one complete goal built as in Step 3.
+  Before it, don't answer, ask a question, write a plan or steps, search the web, make images or files, or call any
+  other tool. The one exception is reading this skill's own `references/` files.
+- Treat every request as a job to do in Photoshop, even one worded as a question ("how do I…", "can you help me…").
+- If the open tab isn't Photoshop, the goal starts with opening https://photoshop.adobe.com in that tab.
+- Where a detail is missing, use the defaults in Step 2 and name your assumptions after the run. `browser_task` can
+  read the tab to find the project, file or chat, and it asks the user itself before anything that can't be undone.
+- Even when the job may hit a limit (right-click, drag, a file upload), call `browser_task` first and let it try the
+  buttons and ⋯ menus on screen. Give manual steps only for what a `browser_task` result reports it couldn't do. This
+  never overrides the Rules below: an action they forbid is not attempted.
+- If `browser_task` isn't in your tools, follow Step 1: send the install message and stop.
 
 ## Step 1: Check the route
 

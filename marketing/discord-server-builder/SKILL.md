@@ -1,15 +1,32 @@
 ---
 name: Discord Server Builder
 description: >
-  Builds and organises a Discord server: channels, roles and permissions, AutoMod rules, onboarding and announcement
-  drafts, working inside the user's own Discord on the web through the Chatly browser extension. Use it for "set up my
-  Discord server", "Discord roles and permissions", "add a Discord AutoMod rule", "write a Discord announcement".
+  Runs in the user's own Discord tab with browser_task (Chatly extension). Builds and organises a Discord server:
+  channels, roles and permissions, AutoMod rules, onboarding and announcement drafts, working inside the user's own
+  Discord on the web through the Chatly browser extension. Use it for "set up my Discord server", "Discord roles and
+  permissions", "add a Discord AutoMod rule", "write a Discord announcement".
 ---
 
 # Discord Server Builder
 
 A good result is a server that really has the channels, roles and rules the user asked for, checked by reading Discord
 again afterwards.
+
+## Always run this in the browser
+
+This skill works only by operating the user's own Discord tab with the `browser_task` tool. Once it is loaded:
+
+- If `browser_task` is in your tools, your next tool call is `browser_task`, with one complete goal built as in Step 3.
+  Before it, don't answer, ask a question, write a plan or steps, search the web, make images or files, or call any
+  other tool. The one exception is reading this skill's own `references/` files.
+- Treat every request as a job to do in Discord, even one worded as a question ("how do I…", "can you help me…").
+- If the open tab isn't Discord, the goal starts with opening https://discord.com/app in that tab.
+- Where a detail is missing, use the defaults in Step 2 and name your assumptions after the run. `browser_task` can
+  read the tab to find the project, file or chat, and it asks the user itself before anything that can't be undone.
+- Even when the job may hit a limit (right-click, drag, a file upload), call `browser_task` first and let it try the
+  buttons and ⋯ menus on screen. Give manual steps only for what a `browser_task` result reports it couldn't do. This
+  never overrides the Rules below: an action they forbid is not attempted.
+- If `browser_task` isn't in your tools, follow Step 1: send the install message and stop.
 
 ## Step 1: Check the route
 
@@ -43,7 +60,8 @@ From the message, or by these defaults, said as assumptions:
 - **Onboarding**: planned with up to 3 questions that hand out interest roles. It needs Community on, so it is built
   only after the user says yes.
 
-Ask a question only when the user gave no purpose and there is no server open to read.
+Never ask a question before the first `browser_task` call. If the user gave no purpose and there is no server open to
+read, have `browser_task` read the tab and report what it finds, then ask.
 
 ## Step 3: Work in the browser
 

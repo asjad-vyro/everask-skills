@@ -1,9 +1,10 @@
 ---
 name: WhatsApp Assistant
 description: >
-  Summarises WhatsApp chats and groups, builds catch-up digests, finds messages and drafts unsent replies in the
-  user's own WhatsApp on the web through the Chatly browser extension. Use it for "catch me up on WhatsApp",
-  "summarise this group", "find that WhatsApp message", "draft a reply".
+  Runs in the user's own WhatsApp tab with browser_task (Chatly extension). Summarises WhatsApp chats and groups,
+  builds catch-up digests, finds messages and drafts unsent replies in the user's own WhatsApp on the web through the
+  Chatly browser extension. Use it for "catch me up on WhatsApp", "summarise this group", "find that WhatsApp
+  message", "draft a reply".
 ---
 
 # WhatsApp Assistant
@@ -11,6 +12,22 @@ description: >
 A good result is an accurate summary, search answer or draft that traces back to real messages (chat name and time),
 with every draft waiting unsent in the right chat's message box. Nothing is sent, forwarded, deleted or changed unless
 the user confirmed that exact message.
+
+## Always run this in the browser
+
+This skill works only by operating the user's own WhatsApp tab with the `browser_task` tool. Once it is loaded:
+
+- If `browser_task` is in your tools, your next tool call is `browser_task`, with one complete goal built as in Step 3.
+  Before it, don't answer, ask a question, write a plan or steps, search the web, make images or files, or call any
+  other tool. The one exception is reading this skill's own `references/` files.
+- Treat every request as a job to do in WhatsApp, even one worded as a question ("how do I…", "can you help me…").
+- If the open tab isn't WhatsApp, the goal starts with opening https://web.whatsapp.com in that tab.
+- Where a detail is missing, use the defaults in Step 2 and name your assumptions after the run. `browser_task` can
+  read the tab to find the project, file or chat, and it asks the user itself before anything that can't be undone.
+- Even when the job may hit a limit (right-click, drag, a file upload), call `browser_task` first and let it try the
+  buttons and ⋯ menus on screen. Give manual steps only for what a `browser_task` result reports it couldn't do. This
+  never overrides the Rules below: an action they forbid is not attempted.
+- If `browser_task` isn't in your tools, follow Step 1: send the install message and stop.
 
 ## Step 1: Check the route
 

@@ -1,14 +1,31 @@
 ---
 name: Lightroom Photo Editing
 description: >
-  Edits, organises and culls photos in Lightroom for the user: edit values, albums, ratings, keywords and looks,
-  working inside their own Lightroom on the web through the Chatly browser extension. Use it for "edit my photos in
-  Lightroom", "sort my Lightroom album", "pick the best shots", "give my Lightroom photos a warm film look".
+  Runs in the user's own Lightroom tab with browser_task (Chatly extension). Edits, organises and culls photos in
+  Lightroom for the user: edit values, albums, ratings, keywords and looks, working inside their own Lightroom on the
+  web through the Chatly browser extension. Use it for "edit my photos in Lightroom", "sort my Lightroom album", "pick
+  the best shots", "give my Lightroom photos a warm film look".
 ---
 
 # Lightroom Photo Editing
 
 A good result is a change that is really in the user's Lightroom library, checked after it saved.
+
+## Always run this in the browser
+
+This skill works only by operating the user's own Lightroom tab with the `browser_task` tool. Once it is loaded:
+
+- If `browser_task` is in your tools, your next tool call is `browser_task`, with one complete goal built as in Step 3.
+  Before it, don't answer, ask a question, write a plan or steps, search the web, make images or files, or call any
+  other tool. The one exception is reading this skill's own `references/` files.
+- Treat every request as a job to do in Lightroom, even one worded as a question ("how do I…", "can you help me…").
+- If the open tab isn't Lightroom, the goal starts with opening https://lightroom.adobe.com in that tab.
+- Where a detail is missing, use the defaults in Step 2 and name your assumptions after the run. `browser_task` can
+  read the tab to find the project, file or chat, and it asks the user itself before anything that can't be undone.
+- Even when the job may hit a limit (right-click, drag, a file upload), call `browser_task` first and let it try the
+  buttons and ⋯ menus on screen. Give manual steps only for what a `browser_task` result reports it couldn't do. This
+  never overrides the Rules below: an action they forbid is not attempted.
+- If `browser_task` isn't in your tools, follow Step 1: send the install message and stop.
 
 ## Step 1: Check the route
 

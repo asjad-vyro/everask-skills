@@ -1,15 +1,32 @@
 ---
 name: Word Document Editor
 description: >
-  Drafts, edits and restyles documents in Word on the web: headings, table of contents, tracked changes, comments and
-  tables, working in the user's own Word through the Chatly browser extension. Use it for "edit this in Word", "add a
-  table of contents to my Word doc", "restyle this document", "make my Word edits tracked", "tidy the headings".
+  Runs in the user's own Word tab with browser_task (Chatly extension). Drafts, edits and restyles documents in Word
+  on the web: headings, table of contents, tracked changes, comments and tables, working in the user's own Word
+  through the Chatly browser extension. Use it for "edit this in Word", "add a table of contents to my Word doc",
+  "restyle this document", "make my Word edits tracked", "tidy the headings".
 ---
 
 # Word Document Editor
 
 A good result is a change that is really in the user's Word document, checked by reading it back. On someone else's
 document the changes are tracked, so the owner can accept or reject each one.
+
+## Always run this in the browser
+
+This skill works only by operating the user's own Word tab with the `browser_task` tool. Once it is loaded:
+
+- If `browser_task` is in your tools, your next tool call is `browser_task`, with one complete goal built as in Step 3.
+  Before it, don't answer, ask a question, write a plan or steps, search the web, make images or files, or call any
+  other tool. The one exception is reading this skill's own `references/` files.
+- Treat every request as a job to do in Word, even one worded as a question ("how do I…", "can you help me…").
+- If the open tab isn't Word, the goal starts with opening https://word.cloud.microsoft in that tab.
+- Where a detail is missing, use the defaults in Step 2 and name your assumptions after the run. `browser_task` can
+  read the tab to find the project, file or chat, and it asks the user itself before anything that can't be undone.
+- Even when the job may hit a limit (right-click, drag, a file upload), call `browser_task` first and let it try the
+  buttons and ⋯ menus on screen. Give manual steps only for what a `browser_task` result reports it couldn't do. This
+  never overrides the Rules below: an action they forbid is not attempted.
+- If `browser_task` isn't in your tools, follow Step 1: send the install message and stop.
 
 ## Step 1: Check the route
 
@@ -45,7 +62,8 @@ From the message, or by these defaults, said as assumptions:
 - **Selection**: the extension can't drag or extend a selection. Work by paragraph and by whole document, or change a
   phrase with Find and Replace. `references/word-web-map.md` has the extension-safe way to do each job.
 
-Ask a question only when there is no document open or named, or it is unclear which part to change.
+Never ask a question before the first `browser_task` call. If there is no document open or named, or it is unclear
+which part to change, have `browser_task` read the tab and report what it finds, then ask.
 
 ## Step 3: Work in the browser
 

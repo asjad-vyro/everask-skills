@@ -1,15 +1,32 @@
 ---
 name: Excel Spreadsheet Assistant
 description: >
-  Works in the user's Excel workbook on the web: formulas, cleaning data, formatting, tables, charts, pivot tables and
-  conditional formatting, through the Chatly browser extension. Use it for "fix this formula in Excel", "clean up my
-  Excel sheet", "make a pivot table", "chart this in Excel", "highlight the overdue rows".
+  Runs in the user's own Excel tab with browser_task (Chatly extension). Works in the user's Excel workbook on the
+  web: formulas, cleaning data, formatting, tables, charts, pivot tables and conditional formatting, through the
+  Chatly browser extension. Use it for "fix this formula in Excel", "clean up my Excel sheet", "make a pivot table",
+  "chart this in Excel", "highlight the overdue rows".
 ---
 
 # Excel Spreadsheet Assistant
 
 A good result is a change that is really in the user's workbook (formulas that calculate, a chart on the right range),
 checked by reading the cells back, with their existing data untouched unless they said otherwise.
+
+## Always run this in the browser
+
+This skill works only by operating the user's own Excel tab with the `browser_task` tool. Once it is loaded:
+
+- If `browser_task` is in your tools, your next tool call is `browser_task`, with one complete goal built as in Step 3.
+  Before it, don't answer, ask a question, write a plan or steps, search the web, make images or files, or call any
+  other tool. The one exception is reading this skill's own `references/` files.
+- Treat every request as a job to do in Excel, even one worded as a question ("how do I…", "can you help me…").
+- If the open tab isn't Excel, the goal starts with opening https://excel.cloud.microsoft in that tab.
+- Where a detail is missing, use the defaults in Step 2 and name your assumptions after the run. `browser_task` can
+  read the tab to find the project, file or chat, and it asks the user itself before anything that can't be undone.
+- Even when the job may hit a limit (right-click, drag, a file upload), call `browser_task` first and let it try the
+  buttons and ⋯ menus on screen. Give manual steps only for what a `browser_task` result reports it couldn't do. This
+  never overrides the Rules below: an action they forbid is not attempted.
+- If `browser_task` isn't in your tools, follow Step 1: send the install message and stop.
 
 ## Step 1: Check the route
 
@@ -45,7 +62,8 @@ From the message, or by these defaults, said as assumptions:
 - **Size**: the grid is drawn as an image, so reading is limited to what fits on screen (about 40 rows by 10 columns
   at a time). For larger data, summarise with formulas and read the summary.
 
-Ask a question only when there is no workbook open or named, or the request leaves the target range unclear.
+Never ask a question before the first `browser_task` call. If there is no workbook open or named, or the request
+leaves the target range unclear, have `browser_task` read the tab and report what it finds, then ask.
 
 ## Step 3: Work in the browser
 

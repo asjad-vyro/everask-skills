@@ -1,15 +1,32 @@
 ---
 name: PowerPoint Deck Builder
 description: >
-  Builds and restyles decks in PowerPoint on the web: slides from an outline, themes and Designer layouts, speaker
-  notes and slide order, working in the user's own PowerPoint through the Chatly browser extension. Use it for "build
-  this deck in PowerPoint", "turn this outline into slides", "restyle my PowerPoint", "add speaker notes".
+  Runs in the user's own PowerPoint tab with browser_task (Chatly extension). Builds and restyles decks in PowerPoint
+  on the web: slides from an outline, themes and Designer layouts, speaker notes and slide order, working in the
+  user's own PowerPoint through the Chatly browser extension. Use it for "build this deck in PowerPoint", "turn this
+  outline into slides", "restyle my PowerPoint", "add speaker notes".
 ---
 
 # PowerPoint Deck Builder
 
 A good result is a deck that is really in the user's PowerPoint, with the slides, text and notes asked for, checked by
 reading each slide back. Nothing is shared, presented or sent.
+
+## Always run this in the browser
+
+This skill works only by operating the user's own PowerPoint tab with the `browser_task` tool. Once it is loaded:
+
+- If `browser_task` is in your tools, your next tool call is `browser_task`, with one complete goal built as in Step 3.
+  Before it, don't answer, ask a question, write a plan or steps, search the web, make images or files, or call any
+  other tool. The one exception is reading this skill's own `references/` files.
+- Treat every request as a job to do in PowerPoint, even one worded as a question ("how do I…", "can you help me…").
+- If the open tab isn't PowerPoint, the goal starts with opening https://powerpoint.cloud.microsoft in that tab.
+- Where a detail is missing, use the defaults in Step 2 and name your assumptions after the run. `browser_task` can
+  read the tab to find the project, file or chat, and it asks the user itself before anything that can't be undone.
+- Even when the job may hit a limit (right-click, drag, a file upload), call `browser_task` first and let it try the
+  buttons and ⋯ menus on screen. Give manual steps only for what a `browser_task` result reports it couldn't do. This
+  never overrides the Rules below: an action they forbid is not attempted.
+- If `browser_task` isn't in your tools, follow Step 1: send the install message and stop.
 
 ## Step 1: Check the route
 
@@ -36,8 +53,9 @@ From the message, or by these defaults, said as assumptions:
   PowerPoint's home page). A new deck (Blank presentation) only if the user asked for one; name it as they said.
 - **Copy or in place**: restyle or restructure an existing deck in a copy (File > Save As > Save a copy, named
   '[name] - Chatly edit'). Adding slides to the end of the user's own deck can go in place. Say which you chose.
-- **Outline**: build the outline the user gave. If they gave only a topic, write a slide-by-slide outline in the
-  chat (at most 10 slides) and ask once for a go before building.
+- **Outline**: build the outline the user gave. If they gave only a topic, write the slide-by-slide outline (at most
+  10 slides) yourself and build it straight away; show it in the reply after the run, so the user can ask for
+  changes.
 - **Slide plan**: for each slide, the layout (Title Slide, Title and Content, Section Header, Two Content, Title Only,
   Blank), the title, at most 5 bullets of at most 12 words, and the speaker notes if asked. Use only facts the user
   gave; leave a bracketed gap like [metric] where one is missing.
@@ -45,7 +63,8 @@ From the message, or by these defaults, said as assumptions:
 - **Pictures**: only Microsoft's own stock images and icons from the Insert menu; the extension can't upload a file.
   `references/powerpoint-web-map.md` has the extension-safe way to do each job.
 
-Ask a question only when there is no deck open or named and no topic or outline to build from.
+Never ask a question before the first `browser_task` call. If there is no deck open or named and no topic or outline
+to build from, have `browser_task` read the tab and report what it finds, then ask.
 
 ## Step 3: Work in the browser
 
