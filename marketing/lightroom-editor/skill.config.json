@@ -1,0 +1,9 @@
+{
+  "type": "marketing",
+  "example_prompts": [
+    "Apply a warm film look to every photo in my Lightroom album Lisbon Trip",
+    "Rate the flagged photos in my open Lightroom album 3 stars and add the keyword 'Lisbon'",
+    "Go through my Lightroom album and flag the sharpest shot of each burst",
+    "Soften the skin tones on the portraits in my Lightroom album Family and keep them natural"
+  ]
+}

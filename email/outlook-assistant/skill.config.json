@@ -1,0 +1,9 @@
+{
+  "type": "email",
+  "example_prompts": [
+    "Go through my unread Outlook emails from this week and draft replies to the ones that need one",
+    "Make an Outlook rule that moves every email from invoices@ into a Bills folder",
+    "Sort my Outlook inbox into needs reply, FYI and newsletters",
+    "Draft a polite reply to the meeting invite open in Outlook, declining and suggesting next Tuesday instead"
+  ]
+}

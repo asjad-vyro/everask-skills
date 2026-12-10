@@ -1,0 +1,9 @@
+{
+  "type": "marketing",
+  "example_prompts": [
+    "Remove the background from the photo open in Photoshop and put it on a soft beige backdrop",
+    "Resize my Photoshop design to an Instagram story and keep the layers",
+    "Retouch the portrait open in Photoshop: soften the skin lightly and keep the texture, on its own layer",
+    "Make this product photo 1080x1350 for Instagram"
+  ]
+}

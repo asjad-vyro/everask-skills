@@ -1,0 +1,9 @@
+{
+  "type": "document",
+  "example_prompts": [
+    "Add a table of contents to the Word report I have open and fix its heading levels",
+    "Edit my colleague's Word document to tighten the introduction, with every change tracked",
+    "Restyle my open Word document: Heading 1 and 2 for the section titles, body text spaced evenly",
+    "Add a 4-column pricing table under the Plans heading in my Word proposal"
+  ]
+}

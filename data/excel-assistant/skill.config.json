@@ -1,0 +1,9 @@
+{
+  "type": "data",
+  "example_prompts": [
+    "In my open Excel workbook, add a SUMIFS total per region and a column chart of it, in a copy",
+    "Clean up the customer list in my Excel sheet: trim spaces, fix the name casing and flag duplicates, keeping the originals",
+    "Make a pivot table of sales by product and month from the table in my open Excel workbook",
+    "Highlight every row in my Excel sheet where the due date is past and the status isn't Paid"
+  ]
+}

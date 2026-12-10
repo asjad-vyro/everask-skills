@@ -1,0 +1,9 @@
+{
+  "type": "slides",
+  "example_prompts": [
+    "Turn this outline into a 6-slide deck in PowerPoint with a clean theme and speaker notes",
+    "Add three new slides to the PowerPoint deck I have open: problem, solution and next steps",
+    "Restyle my open PowerPoint deck with a new theme, in a copy, and try Designer on each slide",
+    "Add speaker notes to every slide of my open PowerPoint deck from the bullet points on each slide"
+  ]
+}

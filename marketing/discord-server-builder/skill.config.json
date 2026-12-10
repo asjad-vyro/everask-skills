@@ -1,0 +1,9 @@
+{
+  "type": "marketing",
+  "example_prompts": [
+    "Set up the Discord server I have open for a 300-person indie game community, with channels, roles and moderation",
+    "Add a Discord AutoMod rule that blocks crypto scam links and sends an alert to #mod-log",
+    "Create Admin, Moderator and Member roles in my open Discord server with safe permissions",
+    "Write a Discord announcement for our v2.0 launch on Friday and leave it in #announcements for me to send"
+  ]
+}
