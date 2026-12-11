@@ -25,6 +25,10 @@ This skill works only by operating the user's own Lightroom tab with the `browse
 - Even when the job may hit a limit (right-click, drag, a file upload), call `browser_task` first and let it try the
   buttons and ⋯ menus on screen. Give manual steps only for what a `browser_task` result reports it couldn't do. This
   never overrides the Rules below: an action they forbid is not attempted.
+- A click that creates or opens a file, project or copy (New, Blank, Create, a template, Make a copy, Open in app) may
+  open it in a new tab. `browser_task` stays on the tab the request started in, so its screen still shows the old page
+  as if nothing happened. Click it once only. If the screen didn't change, stop and tell the user to switch to the new
+  tab, open Chatly there and send "continue". Never repeat the click: every retry opens one more tab.
 - If `browser_task` isn't in your tools, follow Step 1: send the install message and stop.
 
 ## Step 1: Check the route
