@@ -26,10 +26,12 @@ This skill works only by operating the user's own Discord tab with the `browser_
 - Even when the job may hit a limit (right-click, drag, a file upload), call `browser_task` first and let it try the
   buttons and ⋯ menus on screen. Give manual steps only for what a `browser_task` result reports it couldn't do. This
   never overrides the Rules below: an action they forbid is not attempted.
-- A click that creates or opens a file, project or copy (New, Blank, Create, a template, Make a copy, Open in app) may
-  open it in a new tab. `browser_task` stays on the tab the request started in, so its screen still shows the old page
-  as if nothing happened. Click it once only. If the screen didn't change, stop and tell the user to switch to the new
-  tab, open Chatly there and send "continue". Never repeat the click: every retry opens one more tab.
+- **One tab.** `browser_task` sees only the tab the request started in. A click that opens a new tab looks to it as if
+  nothing happened, so it tries again, or tries another way, and every try opens one more tab. So every goal works in
+  what is open in this tab, reaches other pages only by opening an address in this tab, and ends with: "Stay in this
+  tab. If a click seems to do nothing or something opens elsewhere, don't repeat it or try another way: stop and
+  report what you see." If a result says that happened, don't call again to retry: ask the user to close the extra
+  tabs, switch to the right one, open Chatly there and send "continue".
 - If `browser_task` isn't in your tools, follow Step 1: send the install message and stop.
 
 ## Step 1: Check the route

@@ -26,10 +26,18 @@ This skill works only by operating the user's own Excel tab with the `browser_ta
 - Even when the job may hit a limit (right-click, drag, a file upload), call `browser_task` first and let it try the
   buttons and ⋯ menus on screen. Give manual steps only for what a `browser_task` result reports it couldn't do. This
   never overrides the Rules below: an action they forbid is not attempted.
-- A click that creates or opens a file, project or copy (New, Blank, Create, a template, Make a copy, Open in app) may
-  open it in a new tab. `browser_task` stays on the tab the request started in, so its screen still shows the old page
-  as if nothing happened. Click it once only. If the screen didn't change, stop and tell the user to switch to the new
-  tab, open Chatly there and send "continue". Never repeat the click: every retry opens one more tab.
+- **One tab.** `browser_task` sees only the tab the request started in. A click that opens a new tab looks to it as if
+  nothing happened, so it tries again, or tries another way, and every try opens one more tab. So every goal works in
+  what is open in this tab, reaches other pages only by opening an address in this tab, and ends with: "Stay in this
+  tab. If a click seems to do nothing or something opens elsewhere, don't repeat it or try another way: stop and
+  report what you see." If a result says that happened, don't call again to retry: ask the user to close the extra
+  tabs, switch to the right one, open Chatly there and send "continue".
+- **Files are opened by the user.** Opening a file from Excel's home page (Recent or the file search), making a blank
+  workbook (New blank workbook) and File > Save As > Save a copy, named '[name] - Chatly edit' all open a new tab, so
+  no goal clicks them. Work only in the file open in this tab. When it isn't the right file, or a copy or a new file
+  is needed, say exactly what to click (https://excel.cloud.microsoft > the file; File > Save As > Save a copy, named
+  '[name] - Chatly edit'; a blank workbook (New blank workbook)), and ask the user to do it, open Chatly in the tab it
+  opens and send "continue".
 - If `browser_task` isn't in your tools, follow Step 1: send the install message and stop.
 
 ## Step 1: Check the route
@@ -53,9 +61,10 @@ formula route. Never say you changed, saved or created anything unless a `browse
 
 From the message, or by these defaults, said as assumptions:
 
-- **Which workbook and sheet**: the one open in the tab, or the one the user named (opened from Recent or the file
-  search on Excel's home page).
-- **Copy or in place**: work in a copy (File > Save As > Save a copy, named '[name] - Chatly edit') when the workbook
+- **Which workbook and sheet**: the workbook open in this tab (a different one is opened by the user, see One tab
+  above).
+- **Copy or in place**: ask the user to make a copy and open it (File > Save As > Save a copy, named '[name] - Chatly
+  edit'; see One tab) when the workbook
   is shared, the user calls it important or a master, or the job changes values or formulas that already exist.
   Purely additive work (a new sheet, helper columns beside the data, a chart, a pivot table) on the user's own
   workbook can go in place. Say which you chose.
@@ -72,19 +81,19 @@ leaves the target range unclear, have `browser_task` read the tab and report wha
 ## Step 3: Work in the browser
 
 1. **Read first.** Call `browser_task` with one read-only goal:
-   "In Excel on the web (https://excel.cloud.microsoft), in the workbook open in this tab [or: open the workbook named
-   X from Recent], change nothing. Report: the sheet names; on sheet [S] the header row text, how many data rows there
-   are, the first 5 data rows, and whether there are Tables, filters, frozen panes, charts or existing formulas in
-   [columns]. Read cell values from the formula bar and the status bar. Do not edit, sort, delete, share or comment.
-   If Excel asks you to sign in or verify, stop and report it."
+   "In Excel on the web (https://excel.cloud.microsoft), in the workbook open in this tab, change nothing. Report: the
+   sheet names; on sheet [S] the header row text, how many data rows there are, the first 5 data rows, and whether
+   there are Tables, filters, frozen panes, charts or existing formulas in [columns]. Read cell values from the
+   formula bar and the status bar. Do not edit, sort, delete, share or comment. If Excel asks you to sign in or
+   verify, stop and report it."
 2. **Plan in the chat.** From the read, write each change: sheet, range, the exact formula or setting, and what it
    will show. Follow the Rules: do what is "without asking", ask once, in one list, for everything under "ask first",
    and wait for the answer before that part starts.
 3. **Work in small batches**: at most 5 operations or about 15 typed cells per call, one kind of job at a time, in this
-   order: copy, structure (Table, new sheet), formulas, formatting, chart or pivot. A goal stays under 2,000
+   order: structure (Table, new sheet), formulas, formatting, chart or pivot. A goal stays under 2,000
    characters. Pattern:
 
-   "In Excel on the web, in the workbook [copy name] (https://excel.cloud.microsoft), on sheet [S]: select [range] by
+   "In Excel on the web, in the workbook open in this tab, on sheet [S]: select [range] by
    typing it in the Name Box and pressing Enter. Then [the operation with its exact formula, values or menu choices:
    ribbon tab > button > option]. Use menus, the formula bar and typing only: no dragging, right-clicking or keyboard
    shortcuts. Do not delete sheets, rows or columns, overwrite existing values, share or comment. Then reselect

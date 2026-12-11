@@ -25,10 +25,17 @@ This skill works only by operating the user's own CapCut tab with the `browser_t
 - Even when the job may hit a limit (right-click, drag, a file upload), call `browser_task` first and let it try the
   buttons and ⋯ menus on screen. Give manual steps only for what a `browser_task` result reports it couldn't do. This
   never overrides the Rules below: an action they forbid is not attempted.
-- A click that creates or opens a file, project or copy (New, Blank, Create, a template, Make a copy, Open in app) may
-  open it in a new tab. `browser_task` stays on the tab the request started in, so its screen still shows the old page
-  as if nothing happened. Click it once only. If the screen didn't change, stop and tell the user to switch to the new
-  tab, open Chatly there and send "continue". Never repeat the click: every retry opens one more tab.
+- **One tab.** `browser_task` sees only the tab the request started in. A click that opens a new tab looks to it as if
+  nothing happened, so it tries again, or tries another way, and every try opens one more tab. So every goal works in
+  what is open in this tab, reaches other pages only by opening an address in this tab, and ends with: "Stay in this
+  tab. If a click seems to do nothing or something opens elsewhere, don't repeat it or try another way: stop and
+  report what you see." If a result says that happened, don't call again to retry: ask the user to close the extra
+  tabs, switch to the right one, open Chatly there and send "continue".
+- **No copies, no project opening.** Opening a project from My edits and duplicating it can open a new tab, so no goal
+  clicks them. Work in the project open in this tab; when it isn't open, ask the user to open it
+  (https://www.capcut.com/my-edit > the project), open Chatly in that tab and send "continue". CapCut keeps no version
+  history, so before the first edit ask once whether to edit this project directly or whether they will duplicate it
+  first and open the copy.
 - If `browser_task` isn't in your tools, follow Step 1: send the install message and stop.
 
 ## Step 1: Check the route
@@ -50,7 +57,7 @@ Never say you edited, saved or exported anything in CapCut unless a `browser_tas
 
 Take from the message, or use these defaults and say you assumed them:
 
-- **Which project or video**: the one the user named, or the project open in the current tab.
+- **Which project or video**: the project open in this tab (a different one is opened by the user, see One tab above).
 - **Format**: 9:16 for TikTok, Reels and Shorts; 16:9 for YouTube; 1:1 for feed posts.
 - **Captions**: auto captions in the video's language, short lines, centred in the lower third.
 - **Length**: keep the whole video unless the user asked for a cut or a target length.
@@ -63,12 +70,13 @@ Never ask a question before the first `browser_task` call. If there is no video 
 1. Call `browser_task` once with one complete goal that holds every value. Build it from this pattern, filling the
    brackets:
 
-   "In CapCut (https://www.capcut.com/my-edit), open the project [name, or the one open in this tab]. First duplicate
-   it and name the copy '[name] - Chatly edit', and work only in the copy. In the copy: [each change, with exact
+   "In CapCut on the web, in the project open in this tab: [each change, with exact
    values: caption style and position, trim points in seconds, text and where it appears, aspect ratio, music].
-   Let CapCut save, then reopen the copy and report what is on the timeline: clips with their lengths, whether
+   Let CapCut save, then report what is on the timeline: clips with their lengths, whether
    captions exist and their first line, the aspect ratio and the total length. Do not export, publish, share or delete
-   anything. If CapCut asks you to sign in or to upgrade, stop and report it."
+   anything, and do not duplicate the project or open another one. If CapCut asks you to sign in or to upgrade, stop
+   and report it. Stay in this tab. If a click seems to do nothing or something opens elsewhere, don't repeat it or
+   try another way: stop and report what you see."
 2. Read the result:
    - `done`: go on to step 3 below.
    - `needs_user`: tell the user exactly what to do in the tab (sign in, close a pop-up, pick a plan) and to reply
@@ -89,7 +97,8 @@ Never ask a question before the first `browser_task` call. If there is no video 
 
 ## Rules
 
-- Work on a copy of a project. Never overwrite, delete or publish the user's original.
+- Edit only the project open in the tab, after the user said to edit it directly or opened their own duplicate. Never
+  delete or publish a project.
 - Never export, post or share for the user. Those are their clicks.
 - Use only the facts the user gave or a tool returned. No invented view counts, trends or "best times to post".
 - Music and stock footage: only what CapCut offers inside the project. Never download copyrighted music from elsewhere.

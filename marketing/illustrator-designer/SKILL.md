@@ -26,10 +26,16 @@ This skill works only by operating the user's own Illustrator tab with the `brow
 - Even when the job may hit a limit (right-click, drag, a file upload), call `browser_task` first and let it try the
   buttons and ⋯ menus on screen. Give manual steps only for what a `browser_task` result reports it couldn't do. This
   never overrides the Rules below: an action they forbid is not attempted.
-- A click that creates or opens a file, project or copy (New, Blank, Create, a template, Make a copy, Open in app) may
-  open it in a new tab. `browser_task` stays on the tab the request started in, so its screen still shows the old page
-  as if nothing happened. Click it once only. If the screen didn't change, stop and tell the user to switch to the new
-  tab, open Chatly there and send "continue". Never repeat the click: every retry opens one more tab.
+- **One tab.** `browser_task` sees only the tab the request started in. A click that opens a new tab looks to it as if
+  nothing happened, so it tries again, or tries another way, and every try opens one more tab. So every goal works in
+  what is open in this tab, reaches other pages only by opening an address in this tab, and ends with: "Stay in this
+  tab. If a click seems to do nothing or something opens elsewhere, don't repeat it or try another way: stop and
+  report what you see." If a result says that happened, don't call again to retry: ask the user to close the extra
+  tabs, switch to the right one, open Chatly there and send "continue".
+- **No copies, no file opening.** Illustrator opens from the Creative Cloud home in a new tab, and so do copies, so no
+  goal clicks them. Work in the file open in this tab; when it isn't open, ask the user to open it
+  (https://creativecloud.adobe.com/apps > Illustrator > the file), open Chatly in that tab and send "continue". Keep
+  the original artwork by duplicating its artboard in the same file and working on the duplicate.
 - If `browser_task` isn't in your tools, follow Step 1: send the install message and stop.
 
 ## Step 1: Check the route
@@ -51,7 +57,7 @@ Never say you edited or saved an Illustrator file unless a `browser_task` result
 
 From the message, or by these defaults, said as assumptions:
 
-- **Which file**: the one named or open in the current tab; for new work, a new design.
+- **Which file**: the file open in this tab (a different or new one is opened by the user, see One tab above).
 - **Colours**: the hex values the user gave; otherwise a palette of at most 4 colours, listed in the reply.
 - **Artboards**: square 1080x1080 for social, 512x512 for icons, A4 for print.
 
@@ -59,11 +65,13 @@ From the message, or by these defaults, said as assumptions:
 
 1. Call `browser_task` once with one complete goal holding every value:
 
-   "In Illustrator on the web (open it from the Creative Cloud home, https://creativecloud.adobe.com/apps), open [the file named X, or the one open in this tab]. First make a copy named '[name] - Chatly edit'
-   and work only in the copy. In the copy: [each change with exact values: recolour #A to #B, resize artboard to W x H,
-   add text 'T' in font F, align objects]. Save, reopen the copy and report the artboard sizes, the colours used and
-   whether each change is visible. Do not export, share or delete. If it asks you to sign in or upgrade, stop and
-   report it."
+   "In Illustrator on the web, in the file open in this tab: first duplicate the artboard [name or number] with the
+   Artboards panel's duplicate button and work only on the duplicate. On the duplicate: [each change with exact
+   values: recolour #A to #B, resize artboard to W x H, add text 'T' in font F, align objects]. Let it save, then
+   report the artboard sizes, the colours used and whether each change is visible. Do not export, share or delete, and
+   do not make a copy of the file or open another file. If it asks you to sign in or upgrade, stop and report it. Stay
+   in this tab. If a click seems to do nothing or something opens elsewhere, don't repeat it or try another way: stop
+   and report what you see."
 2. Read the result:
    - `done`: go on to step 3 below.
    - `needs_user`: tell the user what to do in the tab and to reply "continue". Stop there.
@@ -80,6 +88,6 @@ From the message, or by these defaults, said as assumptions:
 
 ## Rules
 
-- Work on a copy. Never overwrite or delete the user's original.
+- Work on a duplicate artboard in the same file. Never change, overwrite or delete the user's original artboards.
 - No copies of other brands' logos or trademarks. Say no plainly and offer an original design.
 - Use only what the user gave or a tool returned.

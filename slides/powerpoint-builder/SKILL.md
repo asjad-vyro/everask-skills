@@ -26,10 +26,18 @@ This skill works only by operating the user's own PowerPoint tab with the `brows
 - Even when the job may hit a limit (right-click, drag, a file upload), call `browser_task` first and let it try the
   buttons and ⋯ menus on screen. Give manual steps only for what a `browser_task` result reports it couldn't do. This
   never overrides the Rules below: an action they forbid is not attempted.
-- A click that creates or opens a file, project or copy (New, Blank, Create, a template, Make a copy, Open in app) may
-  open it in a new tab. `browser_task` stays on the tab the request started in, so its screen still shows the old page
-  as if nothing happened. Click it once only. If the screen didn't change, stop and tell the user to switch to the new
-  tab, open Chatly there and send "continue". Never repeat the click: every retry opens one more tab.
+- **One tab.** `browser_task` sees only the tab the request started in. A click that opens a new tab looks to it as if
+  nothing happened, so it tries again, or tries another way, and every try opens one more tab. So every goal works in
+  what is open in this tab, reaches other pages only by opening an address in this tab, and ends with: "Stay in this
+  tab. If a click seems to do nothing or something opens elsewhere, don't repeat it or try another way: stop and
+  report what you see." If a result says that happened, don't call again to retry: ask the user to close the extra
+  tabs, switch to the right one, open Chatly there and send "continue".
+- **Files are opened by the user.** Opening a file from PowerPoint's home page (Recent or the file search), making a
+  blank deck (Blank presentation) and File > Save As > Save a copy, named '[name] - Chatly edit' all open a new tab,
+  so no goal clicks them. Work only in the file open in this tab. When it isn't the right file, or a copy or a new
+  file is needed, say exactly what to click (https://powerpoint.cloud.microsoft > the file; File > Save As > Save a
+  copy, named '[name] - Chatly edit'; a blank deck (Blank presentation)), and ask the user to do it, open Chatly in
+  the tab it opens and send "continue".
 - If `browser_task` isn't in your tools, follow Step 1: send the install message and stop.
 
 ## Step 1: Check the route
@@ -53,10 +61,11 @@ a `browser_task` result says so.
 
 From the message, or by these defaults, said as assumptions:
 
-- **Which deck**: the one open in the tab, or the one the user named (opened from Recent or the file search on
-  PowerPoint's home page). A new deck (Blank presentation) only if the user asked for one; name it as they said.
-- **Copy or in place**: restyle or restructure an existing deck in a copy (File > Save As > Save a copy, named
-  '[name] - Chatly edit'). Adding slides to the end of the user's own deck can go in place. Say which you chose.
+- **Which deck**: the presentation open in this tab. A different deck, a copy or a new deck (Blank presentation) is
+  opened by the user (see One tab above); name a new deck as they said.
+- **Copy or in place**: to restyle or restructure an existing deck, ask the user to make a copy and open it (File > Save
+  As > Save a copy, named '[name] - Chatly edit'; see One tab). Adding slides to the end of the user's own deck can go
+  in place. Say which you chose.
 - **Outline**: build the outline the user gave. If they gave only a topic, write the slide-by-slide outline (at most
   10 slides) yourself and build it straight away; show it in the reply after the run, so the user can ask for
   changes.
@@ -73,8 +82,8 @@ to build from, have `browser_task` read the tab and report what it finds, then a
 ## Step 3: Work in the browser
 
 1. **Read first**, when a deck exists. Call `browser_task` with one read-only goal:
-   "In PowerPoint on the web (https://powerpoint.cloud.microsoft), in the presentation open in this tab [or: open the
-   one named X], change nothing. Report: the title, the number of slides, each slide's number, layout and title, which
+   "In PowerPoint on the web (https://powerpoint.cloud.microsoft), in the presentation open in this tab, change
+   nothing. Report: the title, the number of slides, each slide's number, layout and title, which
    slides have speaker notes, the theme name if shown, and the slide size. Do not edit, delete, reorder, present, share
    or comment. If PowerPoint asks you to sign in or verify, stop and report it."
 2. **Plan in the chat.** Write the slide plan as a table: number, layout, title, bullets, notes. Follow the Rules: do
@@ -82,7 +91,7 @@ to build from, have `browser_task` read the tab and report what it finds, then a
    that part starts.
 3. **Work in small batches**: at most 3 slides, or 5 operations, per call; a goal stays under 2,000 characters. Pattern:
 
-   "In PowerPoint on the web, in the presentation [name] (https://powerpoint.cloud.microsoft): click the last slide's
+   "In PowerPoint on the web, in the presentation open in this tab: click the last slide's
    thumbnail, then Home > New Slide and pick the layout [Title and Content]. Click the title placeholder and type
    '[title]'. Click the content placeholder and type these bullets, pressing Enter between them: [bullets]. Open View
    > Notes and type in the notes pane: [notes]. Repeat for [next slides]. Use menus and typing only: no dragging,

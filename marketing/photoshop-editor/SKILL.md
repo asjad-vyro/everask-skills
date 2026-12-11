@@ -26,10 +26,16 @@ This skill works only by operating the user's own Photoshop tab with the `browse
 - Even when the job may hit a limit (right-click, drag, a file upload), call `browser_task` first and let it try the
   buttons and ⋯ menus on screen. Give manual steps only for what a `browser_task` result reports it couldn't do. This
   never overrides the Rules below: an action they forbid is not attempted.
-- A click that creates or opens a file, project or copy (New, Blank, Create, a template, Make a copy, Open in app) may
-  open it in a new tab. `browser_task` stays on the tab the request started in, so its screen still shows the old page
-  as if nothing happened. Click it once only. If the screen didn't change, stop and tell the user to switch to the new
-  tab, open Chatly there and send "continue". Never repeat the click: every retry opens one more tab.
+- **One tab.** `browser_task` sees only the tab the request started in. A click that opens a new tab looks to it as if
+  nothing happened, so it tries again, or tries another way, and every try opens one more tab. So every goal works in
+  what is open in this tab, reaches other pages only by opening an address in this tab, and ends with: "Stay in this
+  tab. If a click seems to do nothing or something opens elsewhere, don't repeat it or try another way: stop and
+  report what you see." If a result says that happened, don't call again to retry: ask the user to close the extra
+  tabs, switch to the right one, open Chatly there and send "continue".
+- **No copies, no file opening.** Save a copy, Duplicate and opening a file from Photoshop's home page open a new tab,
+  so no goal clicks them. Work in the document open in this tab and put every change on its own new layer, so the user
+  can hide or delete it. When a different file is needed, ask the user to open it (https://photoshop.adobe.com > the
+  file), open Chatly in that tab and send "continue".
 - If `browser_task` isn't in your tools, follow Step 1: send the install message and stop.
 
 ## Step 1: Check the route
@@ -52,7 +58,7 @@ Never say you edited or saved a PSD unless a `browser_task` result says so.
 
 From the message, or by these defaults, said as assumptions:
 
-- **Which file**: the one the user named, or the document open in the current tab.
+- **Which file**: the document open in this tab (a different one is opened by the user, see One tab above).
 - **Sizes**: Instagram post 1080x1350, story 1080x1920, YouTube thumbnail 1280x720, web banner 1920x600.
 - **Output**: a layered file stays layered; each new change goes on its own layer.
 
@@ -60,12 +66,13 @@ From the message, or by these defaults, said as assumptions:
 
 1. Call `browser_task` once with one complete goal holding every value. Build it from this pattern:
 
-   "In Photoshop on the web (https://photoshop.adobe.com), open [the document named X, or the one open in this tab].
-   First save a copy named '[name] - Chatly edit' (File > Save a copy, or Duplicate) and work only in the copy. In the
-   copy: [each edit with exact values: Remove background on layer X; Generative fill on the area Y with the prompt Z;
-   Image size W x H; text layer 'T' in the font F at position P]. Keep every new change on its own layer. Save, then
-   reopen the copy and report: canvas size, the layer names in order, and whether each requested change is visible.
-   Do not export, share, publish or delete. If Photoshop asks you to sign in or upgrade, stop and report it."
+   "In Photoshop on the web (https://photoshop.adobe.com), in the document open in this tab: [each edit with exact
+   values: Remove background on layer X; Generative fill on the area Y with the prompt Z; Image size W x H; text layer
+   'T' in the font F at position P]. Put every new change on its own new layer and change no existing layer. Let it
+   save, then report: canvas size, the layer names in order, and whether each requested change is visible. Do not
+   export, share, publish or delete, and do not use Save a copy, Duplicate or open another file. If Photoshop asks you
+   to sign in or upgrade, stop and report it. Stay in this tab. If a click seems to do nothing or something opens
+   elsewhere, don't repeat it or try another way: stop and report what you see."
 2. Read the result:
    - `done`: go on to step 3 below.
    - `needs_user`: tell the user what to do in the tab and to reply "continue". Stop there.
@@ -83,7 +90,7 @@ From the message, or by these defaults, said as assumptions:
 
 ## Rules
 
-- Work on a copy. Never overwrite or delete the user's original file.
+- Every change goes on its own new layer. Never flatten, merge, delete or paint over the user's existing layers.
 - Never remove watermarks or edit images the user doesn't have the right to change. Say no plainly.
 - No edits that put a real person in a fake situation meant to mislead.
 - Use only what the user gave or a tool returned. No invented sizes or "platform rules" you didn't check.

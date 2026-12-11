@@ -9,8 +9,10 @@ Everything here assumes the user is signed in at https://www.canva.com.
 - `canva.com/projects`: all designs and folders. Opening a design from here normally stays in the same tab. Use it to
   find a copy that Canva opened in a tab the extension can't follow.
 - `canva.com/design/ID/edit`: the editor. The ID says which design is open.
-- `canva.com/templates/`: template search. Clicking a result opens its preview in the same tab. "Customize this
-  template" (or "Use template") creates the design in a NEW tab: click it once, then hand over to the user.
+- `canva.com/templates/`: template search. Clicking a result opens its own page, `canva.com/templates/ID-name/`, in
+  the same tab. Its "Customize this template" button is a link that always opens a NEW tab: never click it.
+- `canva.com/design/editor/shell?create&template=ID`: makes a new design from template ID in the same tab and opens
+  the editor (checked on 11 Dec 2026). ID is the 11 characters after /templates/ in the template page's address.
 - `canva.com/login` or a sign-in dialog: stop; signing in is the user's.
 
 ## The editor

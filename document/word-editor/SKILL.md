@@ -26,10 +26,18 @@ This skill works only by operating the user's own Word tab with the `browser_tas
 - Even when the job may hit a limit (right-click, drag, a file upload), call `browser_task` first and let it try the
   buttons and ⋯ menus on screen. Give manual steps only for what a `browser_task` result reports it couldn't do. This
   never overrides the Rules below: an action they forbid is not attempted.
-- A click that creates or opens a file, project or copy (New, Blank, Create, a template, Make a copy, Open in app) may
-  open it in a new tab. `browser_task` stays on the tab the request started in, so its screen still shows the old page
-  as if nothing happened. Click it once only. If the screen didn't change, stop and tell the user to switch to the new
-  tab, open Chatly there and send "continue". Never repeat the click: every retry opens one more tab.
+- **One tab.** `browser_task` sees only the tab the request started in. A click that opens a new tab looks to it as if
+  nothing happened, so it tries again, or tries another way, and every try opens one more tab. So every goal works in
+  what is open in this tab, reaches other pages only by opening an address in this tab, and ends with: "Stay in this
+  tab. If a click seems to do nothing or something opens elsewhere, don't repeat it or try another way: stop and
+  report what you see." If a result says that happened, don't call again to retry: ask the user to close the extra
+  tabs, switch to the right one, open Chatly there and send "continue".
+- **Files are opened by the user.** Opening a file from Word's home page (Recent or the file search), making a blank
+  document (Blank document) and File > Save As > Save a copy, named '[name] - Chatly edit' all open a new tab, so no
+  goal clicks them. Work only in the file open in this tab. When it isn't the right file, or a copy or a new file is
+  needed, say exactly what to click (https://word.cloud.microsoft > the file; File > Save As > Save a copy, named
+  '[name] - Chatly edit'; a blank document (Blank document)), and ask the user to do it, open Chatly in the tab it
+  opens and send "continue".
 - If `browser_task` isn't in your tools, follow Step 1: send the install message and stop.
 
 ## Step 1: Check the route
@@ -53,12 +61,13 @@ Only Word on the web can be reached, not desktop Word. Never say you edited, sav
 
 From the message, or by these defaults, said as assumptions:
 
-- **Which document**: the one open in the tab, or the one the user named (opened from Recent or the file search on
-  Word's home page). A new document only if the user asked for one; name it as they said.
+- **Which document**: the document open in this tab. A different one, a copy or a new document is opened by the
+  user (see One tab above); a new one only if the user asked for one.
 - **Whose it is**: if it has other people's text, comments or tracked changes, is shared, or the user calls it a
-  colleague's, client's or final document, use Reviewing mode (tracked changes) and edit in place. If it is clearly the
-  user's own draft and the job is a restyle or a big rewrite, work in a copy (File > Save As > Save a copy, named
-  '[name] - Chatly edit'). When unsure, Reviewing mode. Say which you chose.
+  colleague's, client's or final document, use Reviewing mode (tracked changes) and edit in place. If it is clearly
+  the user's own draft and the job is a restyle or a big rewrite, ask the user to make a copy and open it (File > Save
+  As > Save a copy, named '[name] - Chatly edit'; see One tab), or use Reviewing mode if they'd rather not. When
+  unsure, Reviewing mode. Say which you chose.
 - **Drafting**: use only the facts and wording the user gave; leave a bracketed gap like [date] where a fact is
   missing. Match the document's existing voice and headings.
 - **Text per call**: new text travels inside the goal, so one call carries about 1,200 characters. Longer text is
@@ -72,18 +81,18 @@ which part to change, have `browser_task` read the tab and report what it finds,
 ## Step 3: Work in the browser
 
 1. **Read first.** Call `browser_task` with one read-only goal:
-   "In Word on the web (https://word.cloud.microsoft), in the document open in this tab [or: open the document named
-   X], change nothing. Report: the title, the editing mode shown at the top right (Editing, Reviewing or Viewing), the
-   headings in order with their levels, the number of pages, whether there are tracked changes or comments (count
-   them), whether it has a table of contents, and the first two sentences of [the section I will change]. Do not
-   edit, accept, reject, resolve, share or comment. If Word asks you to sign in or verify, stop and report it."
+   "In Word on the web (https://word.cloud.microsoft), in the document open in this tab, change nothing. Report: the
+   title, the editing mode shown at the top right (Editing, Reviewing or Viewing), the headings in order with their
+   levels, the number of pages, whether there are tracked changes or comments (count them), whether it has a table of
+   contents, and the first two sentences of [the section I will change]. Do not edit, accept, reject, resolve, share
+   or comment. If Word asks you to sign in or verify, stop and report it."
 2. **Plan in the chat.** Write each change: where it goes (heading and paragraph), the exact text, the style, and
    whether it is tracked. Write new text in full in the chat first. Follow the Rules: do what is "without asking", ask
    once, in one list, for everything under "ask first", and wait for the answer before that part starts.
 3. **Work in small batches**: at most 6 paragraphs or about 1,200 characters of new text, or 5 operations, per call;
    a goal stays under 2,000 characters. Pattern:
 
-   "In Word on the web, in the document [copy or name] (https://word.cloud.microsoft): set the editing mode to
+   "In Word on the web, in the document open in this tab: set the editing mode to
    [Reviewing/Editing]. Click at the end of the paragraph that starts '[first words]' and press End, then Enter, and
    type this paragraph: [text]. Apply the style [Heading 2 / Normal / List Bullet] from the Home > Styles gallery to it.
    Use menus and typing only: no dragging, right-clicking or keyboard shortcuts. Do not delete text, accept or reject
