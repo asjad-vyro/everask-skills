@@ -5,6 +5,9 @@ description: >
   builds catch-up digests, finds messages and drafts unsent replies in the user's own WhatsApp on the web through the
   Chatly browser extension. Use it for "catch me up on WhatsApp", "summarise this group", "find that WhatsApp
   message", "draft a reply".
+type: app
+metadata:
+  how_it_works: "With the Chatly extension, Chatly reads and summarises your WhatsApp chats in your browser tab and types draft replies. A message is sent only after you approve its exact text."
 ---
 
 # WhatsApp Assistant

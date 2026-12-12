@@ -5,6 +5,9 @@ description: >
   searches messages, drafts unsent replies and channel posts, and sorts chats into folders in the user's own Telegram
   on the web through the Chatly browser extension. Use it for "catch me up on Telegram", "draft a channel post", "sort
   my chats into folders".
+type: app
+metadata:
+  how_it_works: "With the Chatly extension, Chatly reads and summarises your Telegram chats in your browser tab, sorts them into folders and types draft replies. A message is sent only after you approve its exact text."
 ---
 
 # Telegram Assistant

@@ -5,6 +5,9 @@ description: >
   templates: text, colours, Brand Kit, resizing and page copies, working in the user's own Canva on the web through
   the Chatly browser extension. Use it for "make an Instagram post in Canva", "apply my brand colours", "resize this
   design", "duplicate this page".
+type: app
+metadata:
+  how_it_works: "With the Chatly extension, Chatly starts a new Canva design from a template in your browser tab and fills it in, or edits the design you have open once you say yes. You make the final click to download or share."
 ---
 
 # Canva Design

@@ -5,6 +5,9 @@ description: >
   Illustrator: recolours, artboard resizes, text and alignment changes, working inside the user's own Illustrator on
   the web through the Chatly browser extension. Use it for "edit this in Illustrator", "recolour my logo in
   Illustrator", "resize my artboards", "change the text in my Illustrator file".
+type: app
+metadata:
+  how_it_works: "With the Chatly extension, Chatly works in the Illustrator file open in your browser tab, on a duplicate artboard, so your original artboards stay as they were. You make the final click to export."
 ---
 
 # Illustrator Design

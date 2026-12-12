@@ -5,6 +5,9 @@ description: >
   images in Photoshop for the user, working inside their own Photoshop on the web through the Chatly browser
   extension. Use it for "edit this in Photoshop", "remove the background in Photoshop", "retouch this photo", "resize
   my PSD for Instagram".
+type: app
+metadata:
+  how_it_works: "With the Chatly extension, Chatly edits the image open in Photoshop in your browser tab and puts every change on its own new layer, so your original layers stay as they were. You make the final click to export."
 ---
 
 # Photoshop Editing

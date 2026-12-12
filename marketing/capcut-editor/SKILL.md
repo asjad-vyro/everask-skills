@@ -5,6 +5,9 @@ description: >
   captions, trims, text, music, aspect ratio and templates, working inside their own CapCut account through the Chatly
   browser extension. Use it for "edit this in CapCut", "add captions in CapCut", "cut my CapCut project", "make this a
   TikTok in CapCut".
+type: app
+metadata:
+  how_it_works: "With the Chatly extension, Chatly edits the CapCut project open in your browser tab, once you say whether to edit it directly or a copy you made. You make the final click to export or post."
 ---
 
 # CapCut Video Editing

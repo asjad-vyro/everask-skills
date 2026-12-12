@@ -5,6 +5,9 @@ description: >
   the right threads, and sets up folders, rules and calendar items, working inside the user's own Outlook on the web
   through the Chatly browser extension. Use it for "clean up my Outlook", "reply to these Outlook emails", "make an
   Outlook rule", "sort my Outlook inbox", "book this in my Outlook calendar".
+type: app
+metadata:
+  how_it_works: "With the Chatly extension, Chatly sorts your Outlook inbox in your browser tab and writes replies as drafts. It sends, forwards or deletes only when you ask it to."
 ---
 
 # Outlook Inbox Assistant

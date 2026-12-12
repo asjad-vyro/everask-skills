@@ -5,6 +5,9 @@ description: >
   web: formulas, cleaning data, formatting, tables, charts, pivot tables and conditional formatting, through the
   Chatly browser extension. Use it for "fix this formula in Excel", "clean up my Excel sheet", "make a pivot table",
   "chart this in Excel", "highlight the overdue rows".
+type: app
+metadata:
+  how_it_works: "With the Chatly extension, Chatly works in the Excel workbook open in your browser tab and asks before overwriting or deleting anything. You make the final click to share or download."
 ---
 
 # Excel Spreadsheet Assistant

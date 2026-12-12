@@ -5,6 +5,9 @@ description: >
   Lightroom for the user: edit values, albums, ratings, keywords and looks, working inside their own Lightroom on the
   web through the Chatly browser extension. Use it for "edit my photos in Lightroom", "sort my Lightroom album", "pick
   the best shots", "give my Lightroom photos a warm film look".
+type: app
+metadata:
+  how_it_works: "With the Chatly extension, Chatly edits, rates and sorts the photos in the Lightroom open in your browser tab. It never deletes photos or albums. You make the final click to export or share."
 ---
 
 # Lightroom Photo Editing

@@ -5,6 +5,9 @@ description: >
   on the web: headings, table of contents, tracked changes, comments and tables, working in the user's own Word
   through the Chatly browser extension. Use it for "edit this in Word", "add a table of contents to my Word doc",
   "restyle this document", "make my Word edits tracked", "tidy the headings".
+type: app
+metadata:
+  how_it_works: "With the Chatly extension, Chatly edits the Word document open in your browser tab, with tracked changes when it isn't your own draft, and asks before deleting anything. You make the final click to share or send."
 ---
 
 # Word Document Editor

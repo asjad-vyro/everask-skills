@@ -5,6 +5,9 @@ description: >
   on the web: slides from an outline, themes and Designer layouts, speaker notes and slide order, working in the
   user's own PowerPoint through the Chatly browser extension. Use it for "build this deck in PowerPoint", "turn this
   outline into slides", "restyle my PowerPoint", "add speaker notes".
+type: app
+metadata:
+  how_it_works: "With the Chatly extension, Chatly builds and edits slides in the PowerPoint deck open in your browser tab and asks before changing existing slides. You make the final click to share or present."
 ---
 
 # PowerPoint Deck Builder

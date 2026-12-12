@@ -5,6 +5,9 @@ description: >
   channels, roles and permissions, AutoMod rules, onboarding and announcement drafts, working inside the user's own
   Discord on the web through the Chatly browser extension. Use it for "set up my Discord server", "Discord roles and
   permissions", "add a Discord AutoMod rule", "write a Discord announcement".
+type: app
+metadata:
+  how_it_works: "With the Chatly extension, Chatly sets up channels, roles and rules in your Discord server in your browser tab and asks before changing anything that already exists. Announcements stay drafts until you approve them."
 ---
 
 # Discord Server Builder
