@@ -1,13 +1,11 @@
 ---
 name: Illustrator Design
-description: >
-  Runs in the user's own Illustrator tab with browser_task (Chatly extension). Edits vector designs in Adobe
-  Illustrator: recolours, artboard resizes, text and alignment changes, working inside the user's own Illustrator on
-  the web through the Chatly browser extension. Use it for "edit this in Illustrator", "recolour my logo in
-  Illustrator", "resize my artboards", "change the text in my Illustrator file".
+description: "Edits your vector designs in Illustrator on the web through the Chatly extension: recolours, artboard sizes, text and alignment. Ask it to recolour a logo, resize your artboards or change the text in a file."
 type: app
 metadata:
   how_it_works: "With the Chatly extension, Chatly works in the Illustrator file open in your browser tab, on a duplicate artboard, so your original artboards stay as they were. You make the final click to export."
+  brand_color: "#FF9A00"
+  bg_color: "#FFF5E6"
 ---
 
 # Illustrator Design

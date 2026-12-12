@@ -1,13 +1,11 @@
 ---
 name: Photoshop Editing
-description: >
-  Runs in the user's own Photoshop tab with browser_task (Chatly extension). Retouches, cuts out, resizes and edits
-  images in Photoshop for the user, working inside their own Photoshop on the web through the Chatly browser
-  extension. Use it for "edit this in Photoshop", "remove the background in Photoshop", "retouch this photo", "resize
-  my PSD for Instagram".
+description: "Edits your images in Photoshop on the web through the Chatly extension: cut-outs, background removal, retouching and resizes. Ask it to remove a background, retouch a photo or resize a PSD for Instagram."
 type: app
 metadata:
   how_it_works: "With the Chatly extension, Chatly edits the image open in Photoshop in your browser tab and puts every change on its own new layer, so your original layers stay as they were. You make the final click to export."
+  brand_color: "#31A8FF"
+  bg_color: "#EAF6FF"
 ---
 
 # Photoshop Editing

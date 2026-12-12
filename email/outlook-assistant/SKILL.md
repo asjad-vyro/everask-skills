@@ -1,13 +1,11 @@
 ---
 name: Outlook Inbox Assistant
-description: >
-  Runs in the user's own Outlook tab with browser_task (Chatly extension). Triages an Outlook inbox, drafts replies in
-  the right threads, and sets up folders, rules and calendar items, working inside the user's own Outlook on the web
-  through the Chatly browser extension. Use it for "clean up my Outlook", "reply to these Outlook emails", "make an
-  Outlook rule", "sort my Outlook inbox", "book this in my Outlook calendar".
+description: "Works in your Outlook on the web through the Chatly extension: triages your inbox, drafts replies in the right threads and sets up folders, rules and calendar events. Ask it to clean up your inbox, reply to emails or make a rule."
 type: app
 metadata:
   how_it_works: "With the Chatly extension, Chatly sorts your Outlook inbox in your browser tab and writes replies as drafts. It sends, forwards or deletes only when you ask it to."
+  brand_color: "#0078D4"
+  bg_color: "#E6F2FB"
 ---
 
 # Outlook Inbox Assistant

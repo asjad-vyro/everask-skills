@@ -1,13 +1,11 @@
 ---
 name: PowerPoint Deck Builder
-description: >
-  Runs in the user's own PowerPoint tab with browser_task (Chatly extension). Builds and restyles decks in PowerPoint
-  on the web: slides from an outline, themes and Designer layouts, speaker notes and slide order, working in the
-  user's own PowerPoint through the Chatly browser extension. Use it for "build this deck in PowerPoint", "turn this
-  outline into slides", "restyle my PowerPoint", "add speaker notes".
+description: "Builds and restyles your decks in PowerPoint on the web through the Chatly extension: slides from an outline, themes and Designer layouts, speaker notes and slide order. Ask it to turn an outline into slides, restyle a deck or add speaker notes."
 type: app
 metadata:
   how_it_works: "With the Chatly extension, Chatly builds and edits slides in the PowerPoint deck open in your browser tab and asks before changing existing slides. You make the final click to share or present."
+  brand_color: "#C43E1C"
+  bg_color: "#F9ECE8"
 ---
 
 # PowerPoint Deck Builder

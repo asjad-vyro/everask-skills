@@ -1,13 +1,11 @@
 ---
 name: CapCut Video Editing
-description: >
-  Runs in the user's own CapCut tab with browser_task (Chatly extension). Edits videos in CapCut for the user:
-  captions, trims, text, music, aspect ratio and templates, working inside their own CapCut account through the Chatly
-  browser extension. Use it for "edit this in CapCut", "add captions in CapCut", "cut my CapCut project", "make this a
-  TikTok in CapCut".
+description: "Edits your videos in CapCut on the web through the Chatly extension: captions, trims, text, music, aspect ratio and templates. Ask it to add captions, cut a clip, add a title or make a video 9:16 for TikTok."
 type: app
 metadata:
   how_it_works: "With the Chatly extension, Chatly edits the CapCut project open in your browser tab, once you say whether to edit it directly or a copy you made. You make the final click to export or post."
+  brand_color: "#000000"
+  bg_color: "#E6E6E6"
 ---
 
 # CapCut Video Editing

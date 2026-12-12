@@ -1,13 +1,11 @@
 ---
 name: Telegram Assistant
-description: >
-  Runs in the user's own Telegram tab with browser_task (Chatly extension). Summarises Telegram chats and channels,
-  searches messages, drafts unsent replies and channel posts, and sorts chats into folders in the user's own Telegram
-  on the web through the Chatly browser extension. Use it for "catch me up on Telegram", "draft a channel post", "sort
-  my chats into folders".
+description: "Works in Telegram Web through the Chatly extension: summarises chats and channels, searches messages, drafts replies and channel posts, and sorts chats into folders. Ask it to catch you up, draft a channel post or sort your chats."
 type: app
 metadata:
   how_it_works: "With the Chatly extension, Chatly reads and summarises your Telegram chats in your browser tab, sorts them into folders and types draft replies. A message is sent only after you approve its exact text."
+  brand_color: "#26A5E4"
+  bg_color: "#E9F6FC"
 ---
 
 # Telegram Assistant

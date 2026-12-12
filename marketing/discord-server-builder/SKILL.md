@@ -1,13 +1,11 @@
 ---
 name: Discord Server Builder
-description: >
-  Runs in the user's own Discord tab with browser_task (Chatly extension). Builds and organises a Discord server:
-  channels, roles and permissions, AutoMod rules, onboarding and announcement drafts, working inside the user's own
-  Discord on the web through the Chatly browser extension. Use it for "set up my Discord server", "Discord roles and
-  permissions", "add a Discord AutoMod rule", "write a Discord announcement".
+description: "Builds and organises your Discord server on the web through the Chatly extension: channels, roles and permissions, AutoMod rules, onboarding and announcement drafts. Ask it to set up a server, add roles or write an announcement."
 type: app
 metadata:
   how_it_works: "With the Chatly extension, Chatly sets up channels, roles and rules in your Discord server in your browser tab and asks before changing anything that already exists. Announcements stay drafts until you approve them."
+  brand_color: "#5865F2"
+  bg_color: "#EEF0FE"
 ---
 
 # Discord Server Builder

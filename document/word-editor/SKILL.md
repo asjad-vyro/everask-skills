@@ -1,13 +1,11 @@
 ---
 name: Word Document Editor
-description: >
-  Runs in the user's own Word tab with browser_task (Chatly extension). Drafts, edits and restyles documents in Word
-  on the web: headings, table of contents, tracked changes, comments and tables, working in the user's own Word
-  through the Chatly browser extension. Use it for "edit this in Word", "add a table of contents to my Word doc",
-  "restyle this document", "make my Word edits tracked", "tidy the headings".
+description: "Drafts, edits and restyles your documents in Word on the web through the Chatly extension: headings, a table of contents, tracked changes, comments and tables. Ask it to edit a document, add a table of contents or tidy the headings."
 type: app
 metadata:
   how_it_works: "With the Chatly extension, Chatly edits the Word document open in your browser tab, with tracked changes when it isn't your own draft, and asks before deleting anything. You make the final click to share or send."
+  brand_color: "#185ABD"
+  bg_color: "#E8EEF8"
 ---
 
 # Word Document Editor

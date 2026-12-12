@@ -1,13 +1,11 @@
 ---
 name: Excel Spreadsheet Assistant
-description: >
-  Runs in the user's own Excel tab with browser_task (Chatly extension). Works in the user's Excel workbook on the
-  web: formulas, cleaning data, formatting, tables, charts, pivot tables and conditional formatting, through the
-  Chatly browser extension. Use it for "fix this formula in Excel", "clean up my Excel sheet", "make a pivot table",
-  "chart this in Excel", "highlight the overdue rows".
+description: "Works in your Excel workbook on the web through the Chatly extension: formulas, data cleanup, formatting, tables, charts, pivot tables and conditional formatting. Ask it to fix a formula, clean up a sheet, build a pivot table or highlight overdue rows."
 type: app
 metadata:
   how_it_works: "With the Chatly extension, Chatly works in the Excel workbook open in your browser tab and asks before overwriting or deleting anything. You make the final click to share or download."
+  brand_color: "#107C41"
+  bg_color: "#E7F2EC"
 ---
 
 # Excel Spreadsheet Assistant

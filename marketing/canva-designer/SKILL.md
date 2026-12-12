@@ -1,13 +1,11 @@
 ---
 name: Canva Design
-description: >
-  Runs in the user's own Canva tab with browser_task (Chatly extension). Builds and edits Canva designs from
-  templates: text, colours, Brand Kit, resizing and page copies, working in the user's own Canva on the web through
-  the Chatly browser extension. Use it for "make an Instagram post in Canva", "apply my brand colours", "resize this
-  design", "duplicate this page".
+description: "Designs and edits in Canva on the web through the Chatly extension: new designs from templates, text, colours, your Brand Kit, resizes and page copies. Ask it to make an Instagram post, apply your brand colours or duplicate a page."
 type: app
 metadata:
   how_it_works: "With the Chatly extension, Chatly starts a new Canva design from a template in your browser tab and fills it in, or edits the design you have open once you say yes. You make the final click to download or share."
+  brand_color: "#00C4CC"
+  bg_color: "#E6F9FA"
 ---
 
 # Canva Design

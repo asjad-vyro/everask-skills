@@ -1,13 +1,11 @@
 ---
 name: Lightroom Photo Editing
-description: >
-  Runs in the user's own Lightroom tab with browser_task (Chatly extension). Edits, organises and culls photos in
-  Lightroom for the user: edit values, albums, ratings, keywords and looks, working inside their own Lightroom on the
-  web through the Chatly browser extension. Use it for "edit my photos in Lightroom", "sort my Lightroom album", "pick
-  the best shots", "give my Lightroom photos a warm film look".
+description: "Edits, sorts and culls your photos in Lightroom on the web through the Chatly extension: edit values, albums, ratings, keywords and looks. Ask it to give your photos a warm film look, sort an album or pick the best shots."
 type: app
 metadata:
   how_it_works: "With the Chatly extension, Chatly edits, rates and sorts the photos in the Lightroom open in your browser tab. It never deletes photos or albums. You make the final click to export or share."
+  brand_color: "#31A8FF"
+  bg_color: "#EAF6FF"
 ---
 
 # Lightroom Photo Editing
