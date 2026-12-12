@@ -1,0 +1,9 @@
+{
+  "type": "email",
+  "example_prompts": [
+    "Catch me up on my unread WhatsApp chats from today and tell me which ones need a reply",
+    "Summarise the last 50 messages in my 'Family trip' WhatsApp group and list who still owes me money",
+    "Draft a reply to Priya's last WhatsApp message saying I can meet Thursday at 4, and leave it in the box for me to send",
+    "Find the WhatsApp message where Sam sent the venue address"
+  ]
+}

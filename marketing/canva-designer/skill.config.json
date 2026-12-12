@@ -1,0 +1,9 @@
+{
+  "type": "marketing",
+  "example_prompts": [
+    "Make an Instagram post in Canva from a free summer-sale template with the headline 'Summer Sale: 30% off' in my brand colours",
+    "Resize the Canva design I have open for Instagram Story and LinkedIn, and keep the original as it is",
+    "On page 2 of my open Canva presentation, change the title and colours to match my brand kit, then duplicate the page twice",
+    "Line up the logo and title on my open Canva flyer using the position panel"
+  ]
+}

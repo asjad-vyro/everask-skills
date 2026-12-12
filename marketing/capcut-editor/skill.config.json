@@ -1,0 +1,9 @@
+{
+  "type": "marketing",
+  "example_prompts": [
+    "Add bold auto captions to my CapCut project and make it 9:16 for TikTok",
+    "Trim the first 3 seconds of my CapCut video and add the title 'Weekend in Lisbon'",
+    "Add word-by-word pop captions to the CapCut project I have open",
+    "Add a quiet background track from CapCut's own library to my open project and fade it out at the end"
+  ]
+}

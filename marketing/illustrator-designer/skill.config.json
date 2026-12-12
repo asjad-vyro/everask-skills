@@ -1,0 +1,9 @@
+{
+  "type": "marketing",
+  "example_prompts": [
+    "Recolour the logo in my Illustrator file from blue to #1F7A5C and resize the artboard to 1080x1080",
+    "Change the text in my open Illustrator badge to 'Crumb' and centre it on the artboard",
+    "Resize all the artboards in my Illustrator file to 512x512 for icons",
+    "In a copy, recolour my open Illustrator icon set to #1F7A5C, #F4B942, #FFFFFF and #222222"
+  ]
+}

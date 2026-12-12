@@ -1,0 +1,9 @@
+{
+  "type": "email",
+  "example_prompts": [
+    "Summarise what happened in my 'Product team' Telegram group since Monday and list the questions waiting on me",
+    "Draft a Telegram channel post announcing our v2 release in my channel, and leave it unsent so I can check it",
+    "Create Telegram folders called Work, Family and Channels and sort my chats into them",
+    "Find the Telegram message where Ana shared the invoice link"
+  ]
+}
